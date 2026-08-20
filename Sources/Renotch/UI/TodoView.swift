@@ -28,12 +28,12 @@ struct TodoView: View {
     private var composer: some View {
         HStack(spacing: 7) {
             Image(systemName: "plus.circle.fill")
-                .font(.system(size: 13, weight: .semibold))
+                .font(.system(size: (13) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(Color.notchAccent)
 
             TextField("Create a to-do…", text: $draft)
                 .textFieldStyle(.plain)
-                .font(.system(size: 11, weight: .medium))
+                .font(.system(size: (11) * NotchTypography.scale, weight: .medium))
                 .focused($isInputFocused)
                 .onSubmit(addTodo)
 
@@ -42,7 +42,7 @@ struct TodoView: View {
                     store.clearCompleted()
                 } label: {
                     Image(systemName: "checkmark.circle.badge.xmark")
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
@@ -51,10 +51,10 @@ struct TodoView: View {
 
             Button(action: addTodo) {
                 Text("Add")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.secondary : Color.black)
                     .padding(.horizontal, 10)
-                    .frame(height: 24)
+                    .frame(height: 30)
                     .background(
                         Capsule().fill(
                             draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -79,7 +79,7 @@ struct TodoView: View {
             Image(systemName: "checklist")
                 .foregroundStyle(Color.notchMuted)
             Text("Add your first task")
-                .font(.system(size: 10, weight: .medium))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(.secondary)
             Spacer()
         }
@@ -103,13 +103,13 @@ private struct TodoRow: View {
                 store.toggle(item)
             } label: {
                 Image(systemName: item.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: (12) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(item.isCompleted ? Color.notchAccent : Color.notchMuted)
             }
             .buttonStyle(.plain)
 
             Text(item.title)
-                .font(.system(size: 10.5, weight: .medium))
+                .font(.system(size: (10.5) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(item.isCompleted ? Color.white.opacity(0.45) : Color.white)
                 .strikethrough(item.isCompleted, color: .secondary)
                 .lineLimit(1)
@@ -120,13 +120,13 @@ private struct TodoRow: View {
                 store.remove(item)
             } label: {
                 Image(systemName: "trash")
-                    .font(.system(size: 9))
+                    .font(.system(size: (9) * NotchTypography.scale))
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 9)
-        .frame(height: 26)
+        .frame(height: 33)
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(Color.white.opacity(0.045))

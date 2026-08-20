@@ -78,7 +78,7 @@ struct CalendarView: View {
     private var monthView: some View {
         VStack(spacing: 4) {
             monthHeader
-                .frame(height: 20)
+                .frame(height: 25)
             weekdayHeader
                 .frame(height: 10)
             dayGrid
@@ -95,16 +95,16 @@ struct CalendarView: View {
     private var monthHeader: some View {
         HStack(alignment: .firstTextBaseline, spacing: 5) {
             Text(monthName)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .font(.system(size: (13) * NotchTypography.scale, weight: .bold, design: .rounded))
                 .accessibilityAddTraits(.isHeader)
             Text(monthYear)
-                .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                .font(.system(size: (10.5) * NotchTypography.scale, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color.notchMuted)
 
             Spacer()
 
             Button("Today") { showToday() }
-                .font(.system(size: 8.5, weight: .semibold))
+                .font(.system(size: (8.5) * NotchTypography.scale, weight: .semibold))
                 .buttonStyle(.borderless)
                 .foregroundStyle(Color.notchAccent)
                 .help("Jump to today")
@@ -123,7 +123,7 @@ struct CalendarView: View {
         HStack(spacing: 2) {
             ForEach(weekdaySymbols, id: \.self) { symbol in
                 Text(symbol.uppercased())
-                    .font(.system(size: 7.5, weight: .bold, design: .monospaced))
+                    .font(.system(size: (7.5) * NotchTypography.scale, weight: .bold, design: .monospaced))
                     .foregroundStyle(Color.notchMuted)
                     .frame(maxWidth: .infinity)
             }
@@ -187,9 +187,9 @@ struct CalendarView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(selectedDate.formatted(.dateTime.weekday(.wide)))
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .bold, design: .rounded))
                 Text(agendaSubtitle)
-                    .font(.system(size: 8.5, weight: .medium, design: .monospaced))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium, design: .monospaced))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
             }
@@ -204,7 +204,7 @@ struct CalendarView: View {
                 service.openCalendar()
             }
         }
-        .font(.system(size: 10, weight: .semibold))
+        .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
         .accessibilityElement(children: .contain)
     }
 
@@ -213,11 +213,11 @@ struct CalendarView: View {
     private var dateBlock: some View {
         VStack(spacing: 0) {
             Text(selectedDate.formatted(.dateTime.weekday(.abbreviated)).uppercased())
-                .font(.system(size: 6.5, weight: .bold, design: .monospaced))
+                .font(.system(size: (6.5) * NotchTypography.scale, weight: .bold, design: .monospaced))
                 .tracking(0.5)
                 .foregroundStyle(Color.notchAccent)
             Text(selectedDate.formatted(.dateTime.day()))
-                .font(.system(size: 15, weight: .bold, design: .rounded))
+                .font(.system(size: (15) * NotchTypography.scale, weight: .bold, design: .rounded))
         }
         .frame(width: 32, height: 32)
         .background(
@@ -234,14 +234,14 @@ struct CalendarView: View {
                     .fill(Color.notchAccent.opacity(0.1))
                     .frame(width: 40, height: 40)
                 Image(systemName: "calendar.badge.checkmark")
-                    .font(.system(size: 17, weight: .medium))
+                    .font(.system(size: (17) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(Color.notchAccent)
             }
             Text("No events on this day")
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.85))
             Text("Nothing scheduled — enjoy the free time.")
-                .font(.system(size: 8.5, weight: .medium))
+                .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(Color.notchMuted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -357,7 +357,7 @@ private struct CalendarDayButton: View {
                     .stroke(ringColor, lineWidth: 1)
 
                 Text(date.formatted(.dateTime.day()))
-                    .font(.system(size: 9, weight: isSelected || isToday ? .bold : .medium, design: .rounded))
+                    .font(.system(size: (9) * NotchTypography.scale, weight: isSelected || isToday ? .bold : .medium, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(textColor)
 
@@ -421,7 +421,7 @@ private struct CalendarIconButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 8, weight: .bold))
+                .font(.system(size: (8) * NotchTypography.scale, weight: .bold))
                 .foregroundStyle(isHovering ? Color.white.opacity(0.92) : Color.white.opacity(0.6))
                 .frame(width: 16, height: 16)
                 .background(Circle().fill(Color.white.opacity(isHovering ? 0.1 : 0.06)))
@@ -452,10 +452,10 @@ private struct CalendarAgendaRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(event.title)
-                    .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                    .font(.system(size: (10.5) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .lineLimit(1)
                 Text(event.calendarTitle)
-                    .font(.system(size: 8))
+                    .font(.system(size: (8) * NotchTypography.scale))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
             }
@@ -463,7 +463,7 @@ private struct CalendarAgendaRow: View {
             Spacer(minLength: 4)
 
             Text(event.shortTime)
-                .font(.system(size: 8, weight: .semibold, design: .monospaced))
+                .font(.system(size: (8) * NotchTypography.scale, weight: .semibold, design: .monospaced))
                 .foregroundStyle(event.isAllDay ? Color.notchAccent : Color.white.opacity(0.7))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 3)
@@ -502,16 +502,16 @@ private struct CalendarMessageCard: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.system(size: 24, weight: .medium))
+                .font(.system(size: (24) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(Color.notchAccent)
                 .frame(width: 54, height: 54)
                 .background(RoundedRectangle(cornerRadius: 14).fill(Color.notchAccent.opacity(0.1)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: (14) * NotchTypography.scale, weight: .bold, design: .rounded))
                 Text(message)
-                    .font(.system(size: 9.5))
+                    .font(.system(size: (9.5) * NotchTypography.scale))
                     .foregroundStyle(Color.notchMuted)
             }
             Spacer()

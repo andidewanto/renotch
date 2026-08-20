@@ -49,6 +49,12 @@ To build a standalone `.app` bundle:
 ./scripts/build-app.sh
 ```
 
+To build a drag-to-install DMG (macOS only):
+```bash
+./scripts/build-dmg.sh
+```
+The installer is written to `dist/Re-notch-<version>.dmg`.
+
 ---
 
 ## Browser Extension (Optional)

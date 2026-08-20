@@ -1,0 +1,41 @@
+name: Build DMG
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  dmg:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate AppIcon.icns if missing
+        run: |
+          set -euo pipefail
+          if [ -f AppIcon.icns ]; then
+            echo "Using existing AppIcon.icns"
+            exit 0
+          fi
+          mkdir -p AppIcon.iconset
+          swift scripts/generate-icon.swift /tmp/renotch-icon-1024.png
+          for size in 16 32 64 128 256 512; do
+            sips -z "$size" "$size" /tmp/renotch-icon-1024.png --out "AppIcon.iconset/icon_${size}x${size}.png" >/dev/null
+            double=$((size * 2))
+            if [ "$double" -le 1024 ]; then
+              sips -z "$double" "$double" /tmp/renotch-icon-1024.png --out "AppIcon.iconset/icon_${size}x${size}@2x.png" >/dev/null
+            fi
+          done
+          cp /tmp/renotch-icon-1024.png AppIcon.iconset/icon_512x512@2x.png
+          iconutil -c icns AppIcon.iconset -o AppIcon.icns
+
+      - name: Build DMG
+        run: ./scripts/build-dmg.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Re-notch-dmg
+          path: dist/*.dmg
+          if-no-files-found: error

@@ -33,15 +33,15 @@ struct FileShelfView: View {
     private var header: some View {
         HStack(spacing: 6) {
             Image(systemName: "tray.fill")
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(Color.notchAccent)
 
             Text("File Shelf")
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(.white)
 
             Text(model.transientMessage ?? "\(shelf.items.count) / \(shelf.maxItems)")
-                .font(.system(size: 10, weight: .medium))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(model.transientMessage == nil ? Color.notchMuted : Color.notchAccent)
                 .lineLimit(1)
 
@@ -67,17 +67,17 @@ struct FileShelfView: View {
                     .frame(width: 48, height: 48)
 
                 Image(systemName: "tray")
-                    .font(.system(size: 22, weight: .medium))
+                    .font(.system(size: (22) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(Color.notchAccent)
             }
 
             VStack(spacing: 4) {
                 Text("Shelf is empty")
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(size: (15) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(.white)
 
                 Text("Drag files onto the notch to add them")
-                    .font(.system(size: 11.5, weight: .regular))
+                    .font(.system(size: (11.5) * NotchTypography.scale, weight: .regular))
                     .foregroundStyle(Color.notchMuted)
             }
         }
@@ -93,7 +93,7 @@ struct FileShelfView: View {
         Button(action: action) {
             Label(title, systemImage: icon)
                 .labelStyle(.iconOnly)
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(Color.white.opacity(0.07)))
@@ -116,7 +116,7 @@ private struct ShelfItemView: View {
 
                 if !item.isAvailable {
                     Image(systemName: "exclamationmark.circle.fill")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.system(size: (10) * NotchTypography.scale, weight: .bold))
                         .foregroundStyle(.orange)
                         .background(Circle().fill(.black))
                         .offset(x: 4, y: -3)
@@ -124,7 +124,7 @@ private struct ShelfItemView: View {
             }
 
             Text(item.displayName)
-                .font(.system(size: 9.5, weight: .medium))
+                .font(.system(size: (9.5) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(item.isAvailable ? .white : .secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)

@@ -10,13 +10,13 @@ struct WelcomeView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Your workspace, one glance away.")
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.system(size: (18) * NotchTypography.scale, weight: .semibold))
                     .tracking(-0.45)
                     .foregroundStyle(.white)
                     .lineLimit(1)
 
                 Text("Servers, builds, and containers stay close without interrupting your flow.")
-                    .font(.system(size: 10.5, weight: .regular))
+                    .font(.system(size: (10.5) * NotchTypography.scale, weight: .regular))
                     .foregroundStyle(.white.opacity(0.52))
                     .lineLimit(1)
             }
@@ -28,7 +28,7 @@ struct WelcomeView: View {
             HStack(spacing: 12) {
                 Toggle(isOn: $model.settings.expandOnHover) {
                     Text("Expand on hover")
-                        .font(.system(size: 10.5, weight: .medium))
+                        .font(.system(size: (10.5) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(.white.opacity(0.68))
                 }
                 .toggleStyle(.switch)
@@ -42,12 +42,12 @@ struct WelcomeView: View {
                     HStack(spacing: 6) {
                         Text("Continue")
                         Image(systemName: "arrow.right")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: (9) * NotchTypography.scale, weight: .bold))
                     }
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(.black.opacity(0.88))
                     .padding(.horizontal, 13)
-                    .frame(height: 26)
+                    .frame(height: 33)
                     .background(
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(Color.white.opacity(isContinueHovered ? 1 : 0.92))
@@ -73,11 +73,11 @@ struct WelcomeView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("Re:notch")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: (13) * NotchTypography.scale, weight: .semibold))
                     .tracking(-0.2)
                     .foregroundStyle(.white.opacity(0.96))
                 Text("Developer workspace")
-                    .font(.system(size: 9.5, weight: .medium))
+                    .font(.system(size: (9.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(.white.opacity(0.38))
             }
 
@@ -89,11 +89,11 @@ struct WelcomeView: View {
                     .frame(width: 5, height: 5)
                     .shadow(color: Color.notchAccent.opacity(0.55), radius: 4)
                 Text("Ready")
-                    .font(.system(size: 9.5, weight: .medium))
+                    .font(.system(size: (9.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(.white.opacity(0.58))
             }
             .padding(.horizontal, 9)
-            .frame(height: 24)
+            .frame(height: 30)
             .background(
                 Capsule()
                     .fill(Color.white.opacity(0.055))
@@ -162,11 +162,11 @@ private struct WelcomeSignal: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(Color.notchAccent.opacity(0.9))
                 .frame(width: 12)
             Text(title)
-                .font(.system(size: 10, weight: .medium))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .medium))
                 .foregroundStyle(.white.opacity(0.67))
         }
         .frame(maxWidth: .infinity)

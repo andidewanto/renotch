@@ -8,15 +8,15 @@ struct ClipboardView: View {
         VStack(spacing: 8) {
             HStack {
                 Text("Recent copies")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: (12) * NotchTypography.scale, weight: .semibold))
                 Text("\(clipboard.items.count)/20")
-                    .font(.system(size: 9, weight: .medium))
+                    .font(.system(size: (9) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(.secondary)
                 Spacer()
                 if !clipboard.items.isEmpty {
                     Button("Clear all", role: .destructive) { clipboard.clear() }
                         .buttonStyle(.plain)
-                        .font(.system(size: 10, weight: .medium))
+                        .font(.system(size: (10) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(.red.opacity(0.9))
                 }
             }
@@ -24,10 +24,10 @@ struct ClipboardView: View {
             if clipboard.items.isEmpty {
                 VStack(spacing: 5) {
                     Image(systemName: "doc.on.clipboard")
-                        .font(.system(size: 22, weight: .light))
+                        .font(.system(size: (22) * NotchTypography.scale, weight: .light))
                         .foregroundStyle(Color.notchMuted)
                     Text("Copied text will appear here")
-                        .font(.system(size: 10))
+                        .font(.system(size: (10) * NotchTypography.scale))
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -56,15 +56,15 @@ private struct ClipboardRow: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "text.alignleft")
-                        .font(.system(size: 10))
+                        .font(.system(size: (10) * NotchTypography.scale))
                         .foregroundStyle(Color.notchAccent)
                     Text(item.content.replacingOccurrences(of: "\n", with: " "))
-                        .font(.system(size: 10))
+                        .font(.system(size: (10) * NotchTypography.scale))
                         .lineLimit(1)
                         .truncationMode(.tail)
                     Spacer()
                     Text(item.createdAt, style: .relative)
-                        .font(.system(size: 8))
+                        .font(.system(size: (8) * NotchTypography.scale))
                         .foregroundStyle(.secondary)
                 }
                 .contentShape(Rectangle())
@@ -75,7 +75,7 @@ private struct ClipboardRow: View {
                 model.clipboard.delete(item)
             } label: {
                 Image(systemName: "trash")
-                    .font(.system(size: 9))
+                    .font(.system(size: (9) * NotchTypography.scale))
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)

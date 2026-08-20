@@ -4,7 +4,7 @@ final class SettingsStore {
     private let defaults: UserDefaults
     private let key = "virtualNotch.settings.v1"
     private let layoutVersionKey = "virtualNotch.layoutVersion"
-    private let currentLayoutVersion = 9
+    private let currentLayoutVersion = 10
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults

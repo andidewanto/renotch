@@ -16,7 +16,7 @@ struct CompactBrowserMediaView: View {
                     ZStack {
                         Color(red: 0.78, green: 0.05, blue: 0.08)
                         Image(systemName: "play.fill")
-                            .font(.system(size: 8, weight: .bold))
+                            .font(.system(size: (8) * NotchTypography.scale, weight: .bold))
                             .foregroundStyle(.white)
                     }
                 }
@@ -26,7 +26,7 @@ struct CompactBrowserMediaView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(media.title)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
 
@@ -35,7 +35,7 @@ struct CompactBrowserMediaView: View {
                         .fill(media.isPlaying ? Color.red : Color.white.opacity(0.35))
                         .frame(width: 5, height: 5)
                     Text(media.isPlaying ? media.channel : "Paused · \(media.channel)")
-                        .font(.system(size: 8.5, weight: .medium))
+                        .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.notchMuted)
                         .lineLimit(1)
                 }
@@ -44,7 +44,7 @@ struct CompactBrowserMediaView: View {
             Spacer(minLength: 4)
 
             Image(systemName: media.isPlaying ? "waveform" : "pause.fill")
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(media.isPlaying ? Color.red : .secondary)
                 .frame(width: 22)
         }
@@ -70,7 +70,7 @@ struct ExpandedBrowserMediaView: View {
                         ZStack {
                             Color(red: 0.78, green: 0.05, blue: 0.08)
                             Image(systemName: "play.fill")
-                                .font(.system(size: 18, weight: .bold))
+                                .font(.system(size: (18) * NotchTypography.scale, weight: .bold))
                                 .foregroundStyle(.white)
                         }
                     }
@@ -92,15 +92,15 @@ struct ExpandedBrowserMediaView: View {
                             .frame(width: 4, height: 4)
                         Text(media.isPlaying ? "Playing" : "Paused")
                     }
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: (8) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(media.isPlaying ? Color.red : Color.notchMuted)
 
                     Text(media.title)
-                        .font(.system(size: 12.5, weight: .semibold))
+                        .font(.system(size: (12.5) * NotchTypography.scale, weight: .semibold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
                     Text(media.channel)
-                        .font(.system(size: 9, weight: .medium))
+                        .font(.system(size: (9) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.notchMuted)
                         .lineLimit(1)
 
@@ -109,7 +109,7 @@ struct ExpandedBrowserMediaView: View {
                             NSWorkspace.shared.open(pageURL)
                         } label: {
                             Label("Open video", systemImage: "arrow.up.right")
-                                .font(.system(size: 8.5, weight: .semibold))
+                                .font(.system(size: (8.5) * NotchTypography.scale, weight: .semibold))
                         }
                         .buttonStyle(.plain)
                         .foregroundStyle(.white.opacity(0.82))
@@ -130,7 +130,7 @@ struct ExpandedBrowserMediaView: View {
                     .frame(height: 3)
                     Text("−\(formatted(max(0, media.duration - media.position)))")
                 }
-                .font(.system(size: 8, weight: .medium, design: .rounded))
+                .font(.system(size: (8) * NotchTypography.scale, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.notchMuted)
                 .monospacedDigit()
             }
@@ -155,13 +155,13 @@ struct CompactBrowserDownloadView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(download.displayName)
-                    .font(.system(size: 11.5, weight: .semibold))
+                    .font(.system(size: (11.5) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .truncationMode(.middle)
 
                 Text(statusText)
-                    .font(.system(size: 8.5, weight: .medium, design: .rounded))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium, design: .rounded))
                     .foregroundStyle(Color.notchMuted)
                     .monospacedDigit()
                     .lineLimit(1)
@@ -181,7 +181,7 @@ struct CompactBrowserDownloadView: View {
 
             if let progress = download.progress, download.state == .inProgress {
                 Text("\(Int((progress * 100).rounded()))%")
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white)
                     .monospacedDigit()
             }
@@ -200,7 +200,7 @@ struct CompactBrowserDownloadView: View {
                 .rotationEffect(.degrees(-90))
                 .animation(.linear(duration: 0.25), value: download.bytesReceived)
             Image(systemName: indicatorIcon)
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(size: (11) * NotchTypography.scale, weight: .bold))
                 .foregroundStyle(indicatorColor)
         }
     }

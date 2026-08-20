@@ -20,7 +20,7 @@ struct CompactTimerView: View {
                         .animation(.linear(duration: 0.25), value: timer.progress)
                 }
                 Image(systemName: timer.isActive ? (timer.isPaused ? "pause.fill" : timer.currentMode.icon) : "timer")
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: (8) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(timer.isActive ? timer.currentMode.tint : Color.notchAccent)
                     .id("\(timer.isActive)-\(timer.isPaused)-\(timer.currentMode.rawValue)")
                     .transition(.opacity.combined(with: .scale(scale: 0.72)))
@@ -30,11 +30,11 @@ struct CompactTimerView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(titleText)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
                 Text(subtitleText)
-                    .font(.system(size: 8.5, weight: .medium))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
             }
@@ -42,7 +42,7 @@ struct CompactTimerView: View {
             Spacer(minLength: 6)
 
             Text(trailingText)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                .font(.system(size: (12) * NotchTypography.scale, weight: .semibold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(timer.isActive ? timer.currentMode.tint : Color.white.opacity(0.75))
                 .contentTransition(.numericText(countsDown: true))

@@ -90,11 +90,11 @@ struct SettingsView: View {
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Re:notch")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .font(.system(size: (13) * NotchTypography.scale, weight: .semibold, design: .rounded))
                         .foregroundStyle(.primary)
 
                     Text("Preferences")
-                        .font(.system(size: 10, weight: .regular))
+                        .font(.system(size: (10) * NotchTypography.scale, weight: .regular))
                         .foregroundStyle(.tertiary)
                 }
             }
@@ -131,9 +131,9 @@ struct SettingsView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "arrow.counterclockwise")
-                            .font(.system(size: 11, weight: .medium))
+                            .font(.system(size: (11) * NotchTypography.scale, weight: .medium))
                         Text("Restore Defaults")
-                            .font(.system(size: 11, weight: .medium))
+                            .font(.system(size: (11) * NotchTypography.scale, weight: .medium))
                     }
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 10)
@@ -151,7 +151,7 @@ struct SettingsView: View {
 
                 if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
                     Text("Version \(version)")
-                        .font(.system(size: 10, weight: .regular))
+                        .font(.system(size: (10) * NotchTypography.scale, weight: .regular))
                         .foregroundStyle(.tertiary)
                         .padding(.leading, 4)
                 }
@@ -169,11 +169,11 @@ struct SettingsView: View {
                 // Header Title
                 VStack(alignment: .leading, spacing: 4) {
                     Text(selectedTab.rawValue)
-                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .font(.system(size: (20) * NotchTypography.scale, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
 
                     Text(selectedTab.subtitle)
-                        .font(.system(size: 12, weight: .regular))
+                        .font(.system(size: (12) * NotchTypography.scale, weight: .regular))
                         .foregroundStyle(.secondary)
                 }
                 .padding(.bottom, 4)
@@ -329,7 +329,7 @@ struct SettingsView: View {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
                     Text(error)
-                        .font(.caption)
+                        .font(.system(size: 10 * NotchTypography.scale))
                         .foregroundStyle(.red)
                 }
                 .padding(12)
@@ -355,7 +355,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Surface Material")
-                            .font(.system(size: 12, weight: .medium))
+                            .font(.system(size: (12) * NotchTypography.scale, weight: .medium))
                             .foregroundStyle(.secondary)
 
                         Picker("Surface", selection: appearanceBinding) {
@@ -370,7 +370,7 @@ struct SettingsView: View {
                        #unavailable(macOS 26.0) {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Frosted Material Blur Level")
-                                .font(.system(size: 12, weight: .medium))
+                                .font(.system(size: (12) * NotchTypography.scale, weight: .medium))
                                 .foregroundStyle(.secondary)
 
                             Picker("Frosted blur", selection: glassMaterialBinding) {
@@ -390,7 +390,7 @@ struct SettingsView: View {
                     )
 
                     Text(appearanceDescription)
-                        .font(.caption)
+                        .font(.system(size: 10 * NotchTypography.scale))
                         .foregroundStyle(.secondary)
                         .lineSpacing(2)
                 }
@@ -556,7 +556,7 @@ struct SettingsView: View {
                             }
                         } label: {
                             Label("Match compact width", systemImage: "arrow.right.to.line")
-                                .font(.system(size: 11, weight: .medium))
+                                .font(.system(size: (11) * NotchTypography.scale, weight: .medium))
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
@@ -689,18 +689,18 @@ struct SettingsView: View {
 
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Re:notch")
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .font(.system(size: (15) * NotchTypography.scale, weight: .bold, design: .rounded))
                                 .foregroundStyle(.primary)
 
                             Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.2.0")")
-                                .font(.system(size: 11, weight: .medium))
+                                .font(.system(size: (11) * NotchTypography.scale, weight: .medium))
                                 .foregroundStyle(.secondary)
                         }
 
                         Spacer()
 
                         Image(systemName: "checkmark.shield.fill")
-                            .font(.system(size: 22))
+                            .font(.system(size: (22) * NotchTypography.scale))
                             .foregroundStyle(.green)
                     }
 
@@ -708,11 +708,11 @@ struct SettingsView: View {
 
                     HStack(spacing: 10) {
                         Image(systemName: "lock.shield.fill")
-                            .font(.system(size: 14))
+                            .font(.system(size: (14) * NotchTypography.scale))
                             .foregroundStyle(.secondary)
 
                         Text("No account, cloud sync, or background analytics. All your data stays strictly local on this Mac.")
-                            .font(.caption)
+                            .font(.system(size: 10 * NotchTypography.scale))
                             .foregroundStyle(.secondary)
                             .lineSpacing(2)
                     }
@@ -740,7 +740,7 @@ struct SettingsView: View {
                 .shadow(color: .black.opacity(0.35), radius: 3, y: 1.5)
         } else {
             Image(systemName: "capsule.tophalf.filled")
-                .font(.system(size: size * 0.5, weight: .bold))
+                .font(.system(size: (size * 0.5) * NotchTypography.scale, weight: .bold))
                 .frame(width: size, height: size)
         }
     }
@@ -837,12 +837,12 @@ private struct SidebarTabButton: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: tab.iconName)
-                    .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
+                    .font(.system(size: (13) * NotchTypography.scale, weight: isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Color.white : (isHovered ? .primary : .secondary))
                     .frame(width: 18)
 
                 Text(tab.rawValue)
-                    .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
+                    .font(.system(size: (13) * NotchTypography.scale, weight: isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Color.white : (isHovered ? .primary : .secondary))
 
                 Spacer()
@@ -886,13 +886,13 @@ private struct SettingCard<Content: View>: View {
                         .fill(iconColor.opacity(0.2))
 
                     Image(systemName: icon)
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(size: (11) * NotchTypography.scale, weight: .bold))
                         .foregroundStyle(iconColor)
                 }
                 .frame(width: 22, height: 22)
 
                 Text(title)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .font(.system(size: (13) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .foregroundStyle(.primary)
 
                 Spacer()
@@ -929,12 +929,12 @@ private struct SettingRow<Control: View>: View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 13, weight: .medium))
+                    .font(.system(size: (13) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(.primary)
 
                 if !subtitle.isEmpty {
                     Text(subtitle)
-                        .font(.system(size: 11, weight: .regular))
+                        .font(.system(size: (11) * NotchTypography.scale, weight: .regular))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -960,12 +960,12 @@ private struct AppleValueSlider: View {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title)
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: (13) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(.primary)
 
                     if !subtitle.isEmpty {
                         Text(subtitle)
-                            .font(.system(size: 11, weight: .regular))
+                            .font(.system(size: (11) * NotchTypography.scale, weight: .regular))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -973,7 +973,7 @@ private struct AppleValueSlider: View {
                 Spacer()
 
                 Text(value.formatted(.number.precision(.fractionLength(precision))) + suffix)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 8)
@@ -1032,9 +1032,9 @@ private struct NotchAppearancePreview: View {
 
             HStack(spacing: 7) {
                 Image(systemName: appearance == .black ? "circle.lefthalf.filled" : "circle.hexagongrid.fill")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 Text(appearance.title)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
             }
             .foregroundStyle(.white.opacity(0.88))
         }

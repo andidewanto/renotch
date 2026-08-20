@@ -1,5 +1,10 @@
 import Foundation
 
+enum NotchTypography {
+    /// Global UI type scale relative to the original compact-notch sizes.
+    static let scale: CGFloat = 1.25
+}
+
 enum NotchMode: String, Codable {
     case compact
     case expanded
@@ -98,14 +103,14 @@ struct NotchSettings: Codable, Equatable {
     static let compactContentVerticalPaddingRange = 0.0...20.0
     static let expandedContentPaddingRange = 0.0...80.0
     static let expandedWidthRange = notchWidthRange
-    static let expandedHeightRange = 180.0...260.0
-    static let codingExpandedWidth = 500.0
-    static let codingExpandedHeight = 240.0
+    static let expandedHeightRange = 180.0...325.0
+    static let codingExpandedWidth = 625.0
+    static let codingExpandedHeight = 300.0
     /// Narrowest width that fits the full expanded header (Dashboard button,
     /// all section tabs with labels, and the close button) without truncation.
-    static let expandedMinWidth = 440.0
-    static let dragWidth = 500.0
-    static let dragHeight = 120.0
+    static let expandedMinWidth = 550.0
+    static let dragWidth = 625.0
+    static let dragHeight = 150.0
 
     var isEnabled = true
     var launchAtLogin = false
@@ -140,10 +145,10 @@ struct NotchSettings: Codable, Equatable {
     var headerNavigationStyle: HeaderNavigationStyle? = .standard
     var clipboardHistoryEnabled = true
     var timerNotificationsEnabled = true
-    var compactWidth = 335.0
-    var compactHeight = 30.0
-    var expandedWidth = 460.0
-    var expandedHeight = 220.0
+    var compactWidth = 419.0
+    var compactHeight = 38.0
+    var expandedWidth = 575.0
+    var expandedHeight = 275.0
     var collapseDelay = 0.45
     var verticalOffset = 0.0
 

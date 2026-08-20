@@ -130,7 +130,7 @@ struct NotchIcon: View {
             Circle()
                 .fill(Color(red: 0.57, green: 0.98, blue: 0.66).opacity(0.18))
             Image(systemName: "waveform")
-                .font(.system(size: size * 0.42, weight: .semibold))
+                .font(.system(size: (size * 0.42) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(Color(red: 0.62, green: 1.0, blue: 0.70))
         }
         .frame(width: size, height: size)
@@ -155,10 +155,10 @@ struct SectionButton: View {
                         .transition(.move(edge: .leading).combined(with: .opacity))
                 }
             }
-            .font(.system(size: 11, weight: .medium))
+            .font(.system(size: (11) * NotchTypography.scale, weight: .medium))
             .foregroundStyle(isSelected ? .white : .secondary)
             .padding(.horizontal, isSelected ? 10 : 7)
-            .frame(height: 26)
+            .frame(height: 33)
             .background(
                 Capsule()
                     .fill(isSelected ? Color.white.opacity(0.14) : Color.white.opacity(0.035))
@@ -213,7 +213,7 @@ struct ServerFaviconImage: View {
 
     private var fallbackIcon: some View {
         Image(systemName: "network")
-            .font(.system(size: size * 0.62, weight: .semibold))
+            .font(.system(size: (size * 0.62) * NotchTypography.scale, weight: .semibold))
             .foregroundStyle(fallbackTint)
     }
 }
@@ -285,10 +285,10 @@ struct SmallActionButton: View {
                 Image(systemName: icon)
                 Text(title)
             }
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
             .foregroundStyle(tint)
             .padding(.horizontal, 11)
-            .frame(height: 30)
+            .frame(height: 38)
             .background(
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(Color.white.opacity(0.09))
@@ -319,10 +319,10 @@ struct CircularTimerProgress: View {
                 )
                 .rotationEffect(.degrees(-90))
             Text(text)
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .font(.system(size: (13) * NotchTypography.scale, weight: .semibold, design: .rounded))
                 .monospacedDigit()
         }
-        .frame(width: 64, height: 64)
+        .frame(width: 80, height: 80)
     }
 }
 
