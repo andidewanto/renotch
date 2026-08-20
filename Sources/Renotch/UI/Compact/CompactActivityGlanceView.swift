@@ -13,18 +13,18 @@ struct CompactActivityGlanceView: View {
                             .stroke(glance.kind.tint.opacity(0.16), lineWidth: 0.7)
                     }
                 Image(systemName: glance.kind.symbol)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(glance.kind.tint)
             }
             .frame(width: 28, height: 28)
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(glance.title)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
                 Text(glance.subtitle)
-                    .font(.system(size: 8.5, weight: .medium))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -35,7 +35,7 @@ struct CompactActivityGlanceView: View {
             HStack(spacing: 5) {
                 ActivityStateDot(state: glance.state)
                 Text(glance.state == .success ? "DONE" : "LIVE")
-                    .font(.system(size: 8, weight: .semibold, design: .rounded))
+                    .font(.system(size: (8) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .foregroundStyle(glance.state.tint)
             }
         }

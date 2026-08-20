@@ -7,7 +7,7 @@ struct FileDropView: View {
     var body: some View {
         VStack(spacing: 8) {
             Image(systemName: "tray.and.arrow.down.fill")
-                .font(.system(size: 26, weight: .semibold))
+                .font(.system(size: (26) * NotchTypography.scale, weight: .semibold))
                 .scaleEffect(reduceMotion ? 1 : (isTargeted ? 1.08 : 1))
                 .animation(
                     reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.72),
@@ -15,10 +15,10 @@ struct FileDropView: View {
                 )
 
             Text("Drop to Shelf")
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: (14) * NotchTypography.scale, weight: .semibold))
 
             Text("Files stay on this Mac and are not copied")
-                .font(.system(size: 10.5))
+                .font(.system(size: (10.5) * NotchTypography.scale))
                 .foregroundStyle(.secondary)
         }
         .foregroundStyle(.white)

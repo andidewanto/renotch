@@ -13,12 +13,12 @@ struct CompactCalendarView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(headline)
-                    .font(.system(size: 10.5, weight: .semibold))
+                    .font(.system(size: (10.5) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 Text(subline)
-                    .font(.system(size: 8.5, weight: .medium))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
@@ -28,7 +28,7 @@ struct CompactCalendarView: View {
 
             if let nextEvent {
                 Text(nextEvent.shortTime)
-                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+                    .font(.system(size: (9) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color.notchAccent)
                     .lineLimit(1)
                     .fixedSize()
@@ -49,10 +49,10 @@ struct CompactCalendarView: View {
         let connected = service.accessState == .authorized
         return VStack(spacing: 0) {
             Text(date.formatted(.dateTime.weekday(.narrow)).uppercased())
-                .font(.system(size: 6, weight: .bold, design: .monospaced))
+                .font(.system(size: (6) * NotchTypography.scale, weight: .bold, design: .monospaced))
                 .foregroundStyle(connected ? Color.notchAccent : Color.notchMuted)
             Text(date.formatted(.dateTime.day()))
-                .font(.system(size: 10, weight: .bold, design: .rounded))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

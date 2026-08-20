@@ -35,11 +35,11 @@ struct MusicPlayerView: View {
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(track.title)
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: (14) * NotchTypography.scale, weight: .semibold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
                     Text(metadata(for: track))
-                        .font(.system(size: 10, weight: .medium))
+                        .font(.system(size: (10) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.notchMuted)
                         .lineLimit(1)
                 }
@@ -50,7 +50,7 @@ struct MusicPlayerView: View {
                         .frame(width: 5, height: 5)
                     Text(music.isPlaying ? "Playing" : "Paused")
                 }
-                .font(.system(size: 8.5, weight: .semibold))
+                .font(.system(size: (8.5) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(.secondary)
                 .accessibilityLabel("Playback status: \(music.isPlaying ? "playing" : "paused")")
             }
@@ -74,7 +74,7 @@ struct MusicPlayerView: View {
                 Text("−" + MusicService.formattedTime(max(0, track.duration - activePosition)))
                     .frame(width: 36, alignment: .trailing)
             }
-            .font(.system(size: 8, weight: .medium, design: .rounded))
+            .font(.system(size: (8) * NotchTypography.scale, weight: .medium, design: .rounded))
             .monospacedDigit()
             .foregroundStyle(Color.notchMuted)
 
@@ -98,7 +98,7 @@ struct MusicPlayerView: View {
 
                     Button(action: music.togglePlayback) {
                         Image(systemName: music.isPlaying ? "pause.fill" : "play.fill")
-                            .font(.system(size: 12, weight: .bold))
+                            .font(.system(size: (12) * NotchTypography.scale, weight: .bold))
                             .foregroundStyle(.black)
                             .frame(width: 32, height: 32)
                             .background(Circle().fill(.white))
@@ -134,7 +134,7 @@ struct MusicPlayerView: View {
 
                 HStack(spacing: 7) {
                     Image(systemName: activeVolume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                        .font(.system(size: 9, weight: .medium))
+                        .font(.system(size: (9) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.notchMuted)
                     Slider(
                         value: Binding(
@@ -162,13 +162,13 @@ struct MusicPlayerView: View {
                     ? "\(music.activeSource.displayName) access is off"
                     : "Nothing playing"
             )
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: (14) * NotchTypography.scale, weight: .semibold))
             Text(
                 music.automationDenied
                     ? "Allow Re:notch to control \(music.activeSource.displayName) in System Settings → Privacy & Security → Automation."
                     : "Play a song in Apple Music or Spotify and its artwork and controls will appear here."
             )
-            .font(.system(size: 10))
+            .font(.system(size: (10) * NotchTypography.scale))
             .foregroundStyle(Color.notchMuted)
             .lineLimit(2)
             .fixedSize(horizontal: false, vertical: true)
@@ -189,10 +189,10 @@ struct MusicPlayerView: View {
                 Image(systemName: source == .spotify ? "waveform.circle.fill" : "music.note")
                 Text("Open \(source.displayName)")
             }
-            .font(.system(size: 10, weight: .semibold))
+            .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
             .foregroundStyle(.white)
             .padding(.horizontal, 10)
-            .frame(height: 27)
+            .frame(height: 34)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(source == .spotify ? spotifyAccent : Color.musicAccent)
@@ -247,7 +247,7 @@ struct AppleMusicBadge: View {
 
     var body: some View {
         Image(systemName: "music.note")
-            .font(.system(size: size * 9 / 17, weight: .bold))
+            .font(.system(size: (size * 9 / 17) * NotchTypography.scale, weight: .bold))
             .foregroundStyle(
                 LinearGradient(
                     colors: [
@@ -284,7 +284,7 @@ struct AlbumArtworkView: View {
                 ZStack {
                     Color(red: 0.12, green: 0.12, blue: 0.14)
                     Image(systemName: "music.note")
-                        .font(.system(size: 18, weight: .medium))
+                        .font(.system(size: (18) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.white.opacity(0.46))
                 }
             }
@@ -335,7 +335,7 @@ private struct PlayerControlButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(isActive ? activeColor : .white.opacity(0.86))
                 .frame(width: size, height: size)
                 .background(

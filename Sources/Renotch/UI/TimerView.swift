@@ -58,22 +58,22 @@ struct TimerView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "play.fill")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(size: (11) * NotchTypography.scale, weight: .bold))
 
                     Text("Start Pomodoro")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: (12) * NotchTypography.scale, weight: .bold))
 
                     Text("·  \(timer.focusMinutes)m Focus  ➔  \(timer.breakMinutes)m Break")
-                        .font(.system(size: 10.5, weight: .medium))
+                        .font(.system(size: (10.5) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.white.opacity(0.8))
 
                     Spacer()
 
                     HStack(spacing: 4) {
                         Image(systemName: "bolt.badge.automatic.fill")
-                            .font(.system(size: 9))
+                            .font(.system(size: (9) * NotchTypography.scale))
                         Text("Auto-break")
-                            .font(.system(size: 9.5, weight: .semibold))
+                            .font(.system(size: (9.5) * NotchTypography.scale, weight: .semibold))
                     }
                     .foregroundStyle(Color.notchAccent)
                     .padding(.horizontal, 6)
@@ -109,13 +109,13 @@ struct TimerView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: icon)
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(tint)
                 Text(title)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                 Spacer()
                 Text("\(minutes) min")
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .font(.system(size: (12) * NotchTypography.scale, weight: .bold, design: .rounded))
                     .foregroundStyle(tint)
             }
 
@@ -126,10 +126,10 @@ struct TimerView: View {
                         onSelectPreset(preset)
                     } label: {
                         Text("\(preset)")
-                            .font(.system(size: 10.5, weight: isSelected ? .bold : .medium, design: .rounded))
+                            .font(.system(size: (10.5) * NotchTypography.scale, weight: isSelected ? .bold : .medium, design: .rounded))
                             .foregroundStyle(isSelected ? tint : .white.opacity(0.75))
                             .frame(maxWidth: .infinity)
-                            .frame(height: 24)
+                            .frame(height: 30)
                             .background(
                                 RoundedRectangle(cornerRadius: 6, style: .continuous)
                                     .fill(isSelected ? tint.opacity(0.2) : Color.white.opacity(0.05))
@@ -148,7 +148,7 @@ struct TimerView: View {
                         onAdjust(delta)
                     } label: {
                         Image(systemName: "minus")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: (9) * NotchTypography.scale, weight: .bold))
                             .frame(width: 18, height: 24)
                             .contentShape(Rectangle())
                     }
@@ -159,7 +159,7 @@ struct TimerView: View {
                         onAdjust(delta)
                     } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: (9) * NotchTypography.scale, weight: .bold))
                             .frame(width: 18, height: 24)
                             .contentShape(Rectangle())
                     }
@@ -201,14 +201,14 @@ struct TimerView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 5) {
                         Image(systemName: timer.currentMode.icon)
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.system(size: (10) * NotchTypography.scale, weight: .bold))
                         Text(activeHeaderTitle)
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: (13) * NotchTypography.scale, weight: .semibold))
                     }
                     .foregroundStyle(timer.currentMode.tint)
 
                     Text(activeSubtitle)
-                        .font(.system(size: 10))
+                        .font(.system(size: (10) * NotchTypography.scale))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
 
@@ -250,9 +250,9 @@ struct TimerView: View {
             // Focus Chip
             HStack(spacing: 4) {
                 Image(systemName: "timer")
-                    .font(.system(size: 8.5, weight: .bold))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .bold))
                 Text("Focus \(focusM)m")
-                    .font(.system(size: 9.5, weight: isFocus ? .bold : .medium))
+                    .font(.system(size: (9.5) * NotchTypography.scale, weight: isFocus ? .bold : .medium))
             }
             .foregroundStyle(isFocus ? Color.notchAccent : Color.white.opacity(0.45))
             .padding(.horizontal, 7)
@@ -267,15 +267,15 @@ struct TimerView: View {
             )
 
             Image(systemName: "arrow.right")
-                .font(.system(size: 8, weight: .bold))
+                .font(.system(size: (8) * NotchTypography.scale, weight: .bold))
                 .foregroundStyle(Color.white.opacity(0.3))
 
             // Break Chip
             HStack(spacing: 4) {
                 Image(systemName: "cup.and.saucer.fill")
-                    .font(.system(size: 8.5, weight: .bold))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .bold))
                 Text("Break \(breakM)m")
-                    .font(.system(size: 9.5, weight: !isFocus ? .bold : .medium))
+                    .font(.system(size: (9.5) * NotchTypography.scale, weight: !isFocus ? .bold : .medium))
             }
             .foregroundStyle(!isFocus ? Color(red: 0.42, green: 0.78, blue: 0.98) : Color.white.opacity(0.45))
             .padding(.horizontal, 7)
@@ -294,9 +294,9 @@ struct TimerView: View {
             if isFocus && (timer.storedTimer?.isAutoAdvance ?? timer.autoAdvance) {
                 HStack(spacing: 3) {
                     Image(systemName: "bolt.badge.automatic.fill")
-                        .font(.system(size: 8))
+                        .font(.system(size: (8) * NotchTypography.scale))
                     Text("Auto break next")
-                        .font(.system(size: 8.5, weight: .medium))
+                        .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                 }
                 .foregroundStyle(Color.notchMuted)
             }

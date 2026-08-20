@@ -160,7 +160,7 @@ struct DashboardView: View {
                 music.togglePlayback()
             } label: {
                 Image(systemName: music.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: (8) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(Color.notchAccent)
                     .frame(width: 18, height: 18)
                     .background(Circle().fill(Color.notchAccent.opacity(0.14)))
@@ -214,7 +214,7 @@ private struct DashboardRow: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Image(systemName: data.icon)
-                    .font(.system(size: 9.5, weight: .semibold))
+                    .font(.system(size: (9.5) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(data.isActive ? Color.notchAccent : Color.notchMuted)
                     .frame(width: 19, height: 19)
                     .background(
@@ -227,18 +227,18 @@ private struct DashboardRow: View {
                     )
 
                 Text(data.title)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(Color.white.opacity(0.9))
                     .lineLimit(1)
                     .fixedSize()
 
                 Text(data.value)
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .foregroundStyle(data.isActive ? Color.notchAccent : .white.opacity(0.72))
                     .lineLimit(1)
 
                 Text(data.detail)
-                    .font(.system(size: 8.5, weight: .medium))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
 
@@ -255,7 +255,7 @@ private struct DashboardRow: View {
                 }
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 7.5, weight: .bold))
+                    .font(.system(size: (7.5) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(Color.white.opacity(isHovering ? 0.55 : 0.18))
             }
             .padding(.horizontal, 7)

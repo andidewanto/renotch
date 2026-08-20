@@ -124,13 +124,13 @@ final class AppModel: ObservableObject {
             if browser.activeDownload != nil {
                 return NSSize(
                     width: max(settings.compactWidth, 340),
-                    height: max(settings.compactHeight, 64)
+                    height: max(settings.compactHeight, 80)
                 )
             }
             if activity.glance != nil {
                 return NSSize(
                     width: max(settings.compactWidth, 310),
-                    height: max(settings.compactHeight, 48)
+                    height: max(settings.compactHeight, 60)
                 )
             }
             return NSSize(width: settings.compactWidth, height: settings.compactHeight)

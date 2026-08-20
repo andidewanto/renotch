@@ -126,7 +126,7 @@ struct ExpandedNotchView: View {
 
             if timer.isActive {
                 Text(TimerService.formatted(timer.remaining))
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(timer.currentMode.tint)
             }
@@ -135,9 +135,9 @@ struct ExpandedNotchView: View {
                 model.collapse(force: true)
             } label: {
                 Image(systemName: "chevron.up")
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 25, height: 25)
+                    .frame(width: 31, height: 31)
                     .background(Circle().fill(Color.white.opacity(0.07)))
             }
             .buttonStyle(.plain)
@@ -203,15 +203,15 @@ private struct DashboardHeaderButton: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: "rectangle.grid.2x2.fill")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 Text("Dashboard")
-                    .font(.system(size: 10.5, weight: .semibold))
+                    .font(.system(size: (10.5) * NotchTypography.scale, weight: .semibold))
                     .lineLimit(1)
                     .fixedSize()
             }
             .foregroundStyle(isSelected ? .white : Color.white.opacity(0.78))
             .padding(.horizontal, 10)
-            .frame(height: 26)
+            .frame(height: 33)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(Color.white.opacity(isSelected ? 0.14 : (isHovering ? 0.085 : 0.045)))

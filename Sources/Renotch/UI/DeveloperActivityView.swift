@@ -65,14 +65,14 @@ struct DeveloperActivityView: View {
                         }
                         if count > 0 {
                             Text("\(count)")
-                                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                .font(.system(size: (8) * NotchTypography.scale, weight: .bold, design: .monospaced))
                                 .foregroundStyle(kind.tint)
                         }
                     }
-                    .font(.system(size: 9.5, weight: .medium))
+                    .font(.system(size: (9.5) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(isSelected ? .white : Color.notchMuted)
                     .padding(.horizontal, isSelected ? 8 : 6)
-                    .frame(height: 25)
+                    .frame(height: 31)
                     .background(
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
                             .fill(isSelected ? kind.tint.opacity(0.17) : Color.white.opacity(0.045))
@@ -95,7 +95,7 @@ struct DeveloperActivityView: View {
 
             Button { service.refresh() } label: {
                 Image(systemName: "arrow.clockwise")
-                    .font(.system(size: 9, weight: .semibold))
+                    .font(.system(size: (9) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(Color.notchMuted)
                     .frame(width: 25, height: 25)
                     .background(RoundedRectangle(cornerRadius: 7).fill(Color.white.opacity(0.045)))
@@ -123,7 +123,7 @@ struct DeveloperActivityView: View {
                         )
                     } else {
                         Image(systemName: activity.kind.symbol)
-                            .font(.system(size: 21, weight: .medium))
+                            .font(.system(size: (21) * NotchTypography.scale, weight: .medium))
                             .foregroundStyle(activity.kind.tint)
                     }
                 }
@@ -132,19 +132,19 @@ struct DeveloperActivityView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 7) {
                         Text(activity.title)
-                            .font(.system(size: 18, weight: .bold, design: .rounded))
+                            .font(.system(size: (18) * NotchTypography.scale, weight: .bold, design: .rounded))
                             .tracking(-0.35)
                             .lineLimit(1)
                         ActivityStateDot(state: activity.state)
                     }
 
                     Text(activity.subtitle)
-                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .font(.system(size: (11) * NotchTypography.scale, weight: .medium, design: .monospaced))
                         .foregroundStyle(activity.kind.tint)
                         .lineLimit(1)
 
                     Text(activity.detail ?? activity.kind.emptyDescription)
-                        .font(.system(size: 9.5, weight: .regular))
+                        .font(.system(size: (9.5) * NotchTypography.scale, weight: .regular))
                         .foregroundStyle(Color.notchMuted)
                         .lineLimit(1)
                         .truncationMode(.middle)
@@ -156,7 +156,7 @@ struct DeveloperActivityView: View {
             HStack(spacing: 8) {
                 ActivityStateDot(state: activity.state)
                 Text(activity.state.compactLabel.capitalized)
-                    .font(.system(size: 8.5, weight: .semibold))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(activity.state.tint)
 
                 Spacer(minLength: 8)
@@ -213,12 +213,12 @@ struct DeveloperActivityView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 5) {
                                 Text(server.title)
-                                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                                    .font(.system(size: (13) * NotchTypography.scale, weight: .bold, design: .rounded))
                                     .lineLimit(1)
                                 ActivityStateDot(state: server.state)
                             }
                             Text(server.subtitle)
-                                .font(.system(size: 9.5, weight: .medium, design: .monospaced))
+                                .font(.system(size: (9.5) * NotchTypography.scale, weight: .medium, design: .monospaced))
                                 .foregroundStyle(server.kind.tint)
                                 .lineLimit(1)
                         }
@@ -228,7 +228,7 @@ struct DeveloperActivityView: View {
 
                     if let detail = server.detail, !detail.isEmpty {
                         Text(detail)
-                            .font(.system(size: 8.5))
+                            .font(.system(size: (8.5) * NotchTypography.scale))
                             .foregroundStyle(Color.notchMuted)
                             .lineLimit(1)
                             .truncationMode(.middle)
@@ -270,11 +270,11 @@ struct DeveloperActivityView: View {
                     HStack(spacing: 6) {
                         ActivityStateDot(state: container.isRunning ? .running : .idle)
                         Text(container.name)
-                            .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                            .font(.system(size: (11) * NotchTypography.scale, weight: .semibold, design: .monospaced))
                             .lineLimit(1)
                     }
                     Text(container.status)
-                        .font(.system(size: 9))
+                        .font(.system(size: (9) * NotchTypography.scale))
                         .foregroundStyle(Color.notchMuted)
                         .lineLimit(1)
                     HStack(spacing: 5) {
@@ -300,14 +300,14 @@ struct DeveloperActivityView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(git.repositoryName)
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .font(.system(size: (17) * NotchTypography.scale, weight: .bold, design: .rounded))
                         .lineLimit(1)
                     HStack(spacing: 8) {
                         Label(git.branch, systemImage: "arrow.triangle.branch")
                         Text("\(git.changedFiles) changed")
                         Text(git.commitSHA)
                     }
-                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                    .font(.system(size: (10) * NotchTypography.scale, weight: .medium, design: .monospaced))
                     .foregroundStyle(Color.notchMuted)
                 }
                 Spacer(minLength: 8)
@@ -335,7 +335,7 @@ struct DeveloperActivityView: View {
                     ActivityIconButton(title: "Open remote", icon: "arrow.up.right.square") { service.openGitRemote() }
                 }
             }
-            .font(.system(size: 8.5, weight: .medium, design: .rounded))
+            .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium, design: .rounded))
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
@@ -353,7 +353,7 @@ private struct ActivityIconButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: (10) * NotchTypography.scale, weight: .semibold))
                 .foregroundStyle(tint)
                 .frame(width: 28, height: 28)
                 .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.075)))

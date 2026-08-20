@@ -21,12 +21,12 @@ struct CompactMusicView: View {
             if showsTrackInfo {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(message ?? music.track?.title ?? "Music")
-                        .font(.system(size: 11, weight: .semibold))
+                        .font(.system(size: (11) * NotchTypography.scale, weight: .semibold))
                         .foregroundStyle(message == nil ? .white : Color.notchAccent)
                         .lineLimit(1)
 
                     Text(subtitle)
-                        .font(.system(size: 8.5, weight: .medium))
+                        .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium))
                         .foregroundStyle(Color.notchMuted)
                         .lineLimit(1)
                 }

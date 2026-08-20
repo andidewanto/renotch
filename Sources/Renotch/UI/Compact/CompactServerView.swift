@@ -20,11 +20,11 @@ struct CompactServerView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(message ?? activity.title)
-                    .font(.system(size: 10.5, weight: .semibold))
+                    .font(.system(size: (10.5) * NotchTypography.scale, weight: .semibold))
                     .foregroundStyle(message == nil ? .white : Color.notchAccent)
                     .lineLimit(1)
                 Text(activity.subtitle)
-                    .font(.system(size: 8.5, weight: .medium, design: .monospaced))
+                    .font(.system(size: (8.5) * NotchTypography.scale, weight: .medium, design: .monospaced))
                     .foregroundStyle(Color.notchMuted)
                     .lineLimit(1)
             }
@@ -35,7 +35,7 @@ struct CompactServerView: View {
                 ActivityStateDot(state: activity.state)
                 if service.isRefreshing {
                     Image(systemName: "arrow.triangle.2.circlepath")
-                        .font(.system(size: 8, weight: .semibold))
+                        .font(.system(size: (8) * NotchTypography.scale, weight: .semibold))
                         .foregroundStyle(Color.notchMuted)
                         .rotationEffect(.degrees(360))
                         .animation(
@@ -44,7 +44,7 @@ struct CompactServerView: View {
                         )
                 } else {
                     Text(activity.state.compactLabel)
-                        .font(.system(size: 8, weight: .semibold, design: .rounded))
+                        .font(.system(size: (8) * NotchTypography.scale, weight: .semibold, design: .rounded))
                         .foregroundStyle(activity.state.tint)
                 }
             }

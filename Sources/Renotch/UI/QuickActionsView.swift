@@ -56,10 +56,10 @@ private struct ActionTile: View {
         Button(action: action) {
             VStack(spacing: 5) {
                 Image(systemName: icon)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: (14) * NotchTypography.scale, weight: .medium))
                     .foregroundStyle(tint)
                 Text(title)
-                    .font(.system(size: 9, weight: .medium))
+                    .font(.system(size: (9) * NotchTypography.scale, weight: .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
