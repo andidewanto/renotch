@@ -60,6 +60,12 @@ Enables YouTube and download tracking:
 
 ---
 
+## Material-ID render engine (PHP)
+
+A small web app under [`render-engine/`](render-engine/) that detects exact RGB material IDs in a 3D still, compiles lighting/material instructions, and calls the OpenAI image API. Dev hostname: **http://render.test**. Setup: [`render-engine/README.md`](render-engine/README.md).
+
+---
+
 ## Privacy
 
 Re:notch is **100% local**. No accounts, no telemetry, no cloud sync. All data stays on your Mac.

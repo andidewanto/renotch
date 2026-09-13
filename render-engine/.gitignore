@@ -1,0 +1,9 @@
+.env
+storage/uploads/*
+storage/masks/*
+storage/outputs/*
+storage/jobs/*
+!storage/uploads/.gitkeep
+!storage/masks/.gitkeep
+!storage/outputs/.gitkeep
+!storage/jobs/.gitkeep

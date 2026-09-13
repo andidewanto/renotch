@@ -7,3 +7,4 @@ graphify-out/
 *.xcuserstate
 .agents/
 skills-lock.json
+render-engine/.env

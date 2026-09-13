@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "match": {
+    "mode": "exact",
+    "tolerance": 0,
+    "comment": "Exact RGB match in PHP (GD). Do not rely on the image model to detect marker colors."
+  },
+  "preserve_geometry": true,
+  "rules": [
+    {
+      "rgb": [0, 0, 100],
+      "type": "light",
+      "name": "white_led",
+      "label": "White LED emitter",
+      "temperature": 4000,
+      "intensity": "medium",
+      "effects": [
+        "light_spill",
+        "soft_bloom",
+        "surface_reflection",
+        "indirect_illumination"
+      ],
+      "instructions": [
+        "Treat as LED light emitter",
+        "Preserve the original geometry",
+        "Replace marker color with realistic white LED surface",
+        "Emit light onto nearby surfaces",
+        "Add realistic falloff, bloom, reflection, and indirect illumination",
+        "Do not change surrounding geometry"
+      ]
+    },
+    {
+      "rgb": [255, 0, 255],
+      "type": "material",
+      "name": "clear_acrylic",
+      "label": "Transparent acrylic",
+      "transmission": 0.9,
+      "roughness": 0.1,
+      "instructions": [
+        "Replace marker with optically clear acrylic",
+        "Preserve panel thickness and edges",
+        "Add refraction, internal reflections, and edge highlights",
+        "Do not alter nearby geometry"
+      ]
+    },
+    {
+      "rgb": [0, 255, 0],
+      "type": "material",
+      "name": "glass",
+      "label": "Glass",
+      "transmission": 0.95,
+      "roughness": 0.02,
+      "ior": 1.5,
+      "instructions": [
+        "Replace marker with clear architectural glass",
+        "Preserve pane geometry",
+        "Add specular reflections, refraction, and subtle environment bounce",
+        "Do not change surrounding geometry"
+      ]
+    },
+    {
+      "rgb": [255, 0, 0],
+      "type": "material",
+      "name": "chrome",
+      "label": "Chrome / polished metal",
+      "metalness": 1.0,
+      "roughness": 0.05,
+      "instructions": [
+        "Replace marker with chrome / polished metal",
+        "Preserve form and silhouette",
+        "Add sharp environment reflections and contact highlights",
+        "Do not change surrounding geometry"
+      ]
+    },
+    {
+      "rgb": [0, 255, 255],
+      "type": "geometry",
+      "name": "remove",
+      "label": "Remove / transparent",
+      "action": "remove",
+      "instructions": [
+        "Remove this region or make it fully transparent",
+        "Fill plausibly behind the cut if needed",
+        "Do not invent extra objects outside this mask"
+      ]
+    },
+    {
+      "rgb": [255, 255, 0],
+      "type": "material",
+      "name": "matte_painted_metal",
+      "label": "Matte painted metal",
+      "metalness": 0.2,
+      "roughness": 0.55,
+      "instructions": [
+        "Replace marker with matte painted metal",
+        "Preserve panel gaps and fasteners",
+        "Keep paint non-glossy with soft, broad lighting response",
+        "Do not change surrounding geometry"
+      ]
+    }
+  ]
+}
